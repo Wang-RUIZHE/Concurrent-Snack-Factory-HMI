@@ -309,6 +309,12 @@ static void producirSnacks(
 {
     int id = id_inicial;
 
+    unsigned int semilla =
+        (unsigned int)time(NULL) ^ (unsigned int)id_inicial;
+
+    if (es_maiz)
+        printf("Semilla aleatoria: %u\n", semilla);
+
     while (1)
     {
         Snack snack;
@@ -317,7 +323,7 @@ static void producirSnacks(
 
         if (es_maiz)
         {
-            snack.tipo = (snack.id % 2 == 0)
+            snack.tipo = (rand_r(&semilla) % 2 == 0)
                          ? MAIZ_PICANTE
                          : MAIZ_SUAVE;
         }
